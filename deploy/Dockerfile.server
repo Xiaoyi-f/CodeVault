@@ -1,0 +1,8 @@
+# CodeVault 后端构建镜像
+FROM eclipse-temurin:17-jre-alpine
+
+WORKDIR /app
+COPY codevault-server/target/codevault-server-1.0.0.jar app.jar
+
+EXPOSE 8081
+ENTRYPOINT ["java", "-jar", "app.jar"]

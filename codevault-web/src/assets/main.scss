@@ -1,0 +1,91 @@
+// 全局样式与代码高亮配色
+
+:root {
+  --cv-bg: #f5f7fa;
+  --cv-panel: #ffffff;
+  --cv-border: #e5e7eb;
+  --cv-text: #303133;
+  --cv-text-secondary: #909399;
+  --cv-primary: #409eff;
+  // Element Plus 组件基础字号 H5/移动端默认 14px
+  --el-font-size-base: 14px;
+}
+
+// 桌面端放大 更舒适的阅读与操作尺寸 移动端保持 14px 原样
+@media (min-width: 641px) {
+  :root {
+    --el-font-size-base: 16px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  background: var(--cv-bg);
+  color: var(--cv-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+// 代码高亮配色 浅色主题
+.tok-comment {
+  color: #6a737d;
+  font-style: italic;
+}
+
+.tok-string {
+  color: #032f62;
+}
+
+.tok-number {
+  color: #005cc5;
+}
+
+.tok-keyword {
+  color: #d73a49;
+  font-weight: 600;
+}
+
+.tok-func {
+  color: #6f42c1;
+}
+
+// 阅读器里的代码行
+.code-line {
+  font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre;
+}
+
+// 桌面端代码字号放大 移动端保持 14px
+@media (min-width: 641px) {
+  .code-line {
+    font-size: 16px;
+  }
+}
+
+// 全局滚动条
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c0c4cc;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #909399;
+}

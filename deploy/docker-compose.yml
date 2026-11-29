@@ -1,0 +1,56 @@
+# CodeVault 基础中间件 只起 MySQL 与 Redis 业务服务用本机 IDE 跑
+services:
+  codevault-mysql:
+    image: mysql:8.0.40
+    container_name: codevault-mysql
+    restart: always
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: codevault2026
+      MYSQL_DATABASE: codevault
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+      - --default-time-zone=+08:00
+    volumes:
+      - codevault-mysql-data:/var/lib/mysql
+      - ../sql:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pcodevault2026"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - codevault-net
+
+  codevault-redis:
+    image: redis:7-alpine
+    container_name: codevault-redis
+    restart: always
+    ports:
+      - "6390:6379"
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --requirepass
+      - codevault2026
+    volumes:
+      - codevault-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "codevault2026", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - codevault-net
+
+volumes:
+  codevault-mysql-data:
+  codevault-redis-data:
+
+networks:
+  codevault-net:
+    driver: bridge

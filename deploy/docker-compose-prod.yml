@@ -1,0 +1,96 @@
+# CodeVault 生产部署 - 完整服务栈
+# 包含 MySQL、Redis、后端 API、前端静态资源
+# 用法：docker compose -f docker-compose-prod.yml up -d
+
+services:
+  codevault-mysql:
+    image: mysql:8.0.40
+    container_name: codevault-mysql
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-changeme_strong_pwd}
+      MYSQL_DATABASE: codevault
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+      - --default-time-zone=+08:00
+    volumes:
+      - codevault-mysql-data:/var/lib/mysql
+      - ../sql:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-changeme_strong_pwd}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - codevault-net
+
+  codevault-redis:
+    image: redis:7-alpine
+    container_name: codevault-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --requirepass
+      - ${REDIS_PASSWORD:-changeme_strong_pwd}
+    volumes:
+      - codevault-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-changeme_strong_pwd}", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - codevault-net
+
+  codevault-server:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.server
+    container_name: codevault-server
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SPRING_DATASOURCE_URL: jdbc:mysql://codevault-mysql:3306/codevault?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8&rewriteBatchedStatements=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:-changeme_strong_pwd}
+      SPRING_DATA_REDIS_HOST: codevault-redis
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_DATA_REDIS_PASSWORD: ${REDIS_PASSWORD:-changeme_strong_pwd}
+    depends_on:
+      codevault-mysql:
+        condition: service_healthy
+      codevault-redis:
+        condition: service_healthy
+    networks:
+      - codevault-net
+
+  codevault-web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+    container_name: codevault-web
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - codevault-server
+    networks:
+      - codevault-net
+
+volumes:
+  codevault-mysql-data:
+  codevault-redis-data:
+
+networks:
+  codevault-net:
+    driver: bridge
