@@ -3,6 +3,22 @@ spring:
     active: dev
   application:
     name: codevault
+  # 邮箱注册默认使用 163 的 SMTP 授权码，配置仅由运行环境提供
+  mail:
+    host: ${MAIL_HOST:smtp.163.com}
+    port: ${MAIL_PORT:465} # SMTP 隐式 TLS 端口
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+            checkserveridentity: true
+          connectiontimeout: 5000 # 建立连接上限 5 秒
+          timeout: 8000 # 等待回复上限 8 秒
+          writetimeout: 5000 # 写入邮件上限 5 秒
   jackson:
     time-zone: Asia/Shanghai
     date-format: yyyy-MM-dd HH:mm:ss

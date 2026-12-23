@@ -1,12 +1,35 @@
 // 全局样式与代码高亮配色
 
 :root {
-  --cv-bg: #f5f7fa;
+  --cv-bg: #f3faf7;
   --cv-panel: #ffffff;
-  --cv-border: #e5e7eb;
-  --cv-text: #303133;
-  --cv-text-secondary: #909399;
-  --cv-primary: #409eff;
+  --cv-border: #dfece6;
+  --cv-text: #182522;
+  --cv-text-secondary: #5f716b;
+  --cv-primary: #008562;
+  --cv-mint: #e4f9ef;
+  --cv-shadow: 0 2px 3px rgba(20, 72, 51, 0.04), 0 10px 30px rgba(20, 72, 51, 0.035);
+  // 统一 Element Plus 的主色和所有交互状态
+  --el-color-primary: var(--cv-primary);
+  --el-color-primary-rgb: 0, 133, 98;
+  --el-color-primary-dark-2: #00684d;
+  --el-color-primary-light-3: #119c74;
+  --el-color-primary-light-5: #5bc49e;
+  --el-color-primary-light-7: #a5e6d0;
+  --el-color-primary-light-8: #c6f1e1;
+  --el-color-primary-light-9: #eafbf4;
+  --el-bg-color-page: var(--cv-bg);
+  --el-text-color-primary: var(--cv-text);
+  --el-text-color-regular: #364b44;
+  --el-text-color-secondary: var(--cv-text-secondary);
+  --el-text-color-placeholder: #788b83;
+  --el-border-color: #d2e2da;
+  --el-border-color-light: var(--cv-border);
+  --el-border-color-lighter: #eaf3ef;
+  --el-fill-color: #eaf5ef;
+  --el-fill-color-light: #f1faf5;
+  --el-fill-color-lighter: #f7fcf9;
+  --el-border-radius-base: 9px;
   // Element Plus 组件基础字号 H5/移动端默认 14px
   --el-font-size-base: 14px;
 }
@@ -33,22 +56,27 @@ body,
 body {
   font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
   background: var(--cv-bg);
+  // 从页首浅绿渐变到白色，点阵保持低对比度
+  background-image: radial-gradient(circle, rgba(28, 173, 134, 0.13) 0.85px, transparent 1px),
+    linear-gradient(180deg, #ebfbf4 0%, #fcfefd 55%, #f8fbfa 100%);
+  background-size: 23px 23px, 100% 100%;
+  background-attachment: fixed;
   color: var(--cv-text);
   -webkit-font-smoothing: antialiased;
 }
 
 // 代码高亮配色 浅色主题
 .tok-comment {
-  color: #6a737d;
+  color: #58746b;
   font-style: italic;
 }
 
 .tok-string {
-  color: #032f62;
+  color: #007253;
 }
 
 .tok-number {
-  color: #005cc5;
+  color: #096d7b;
 }
 
 .tok-keyword {
@@ -82,10 +110,28 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c0c4cc;
+  background: #bfd7cc;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #909399;
+  background: #80ae9c;
+}
+
+// 保留键盘焦点，同时允许用户关闭过渡效果
+:focus-visible {
+  outline: 2px solid var(--cv-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  // 仅账号页的小机器人自动播放，其余动画仍跟随系统偏好
+  *:not(.auth-page svg.mascot *), *::before, *::after {
+    animation-duration: 0s !important;
+  }
 }

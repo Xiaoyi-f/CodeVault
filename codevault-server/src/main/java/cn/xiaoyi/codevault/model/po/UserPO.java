@@ -18,7 +18,7 @@ public class UserPO implements Serializable {
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
 
-    private String username;
+    private String email;
 
     private String password;
 

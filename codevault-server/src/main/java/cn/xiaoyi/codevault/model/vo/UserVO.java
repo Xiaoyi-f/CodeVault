@@ -9,7 +9,7 @@ public class UserVO {
 
     private Long id;
 
-    private String username;
+    private String email;
 
     private LocalDateTime createdAt;
 }

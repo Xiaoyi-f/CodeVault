@@ -99,7 +99,7 @@ export interface ImportResultVO {
 
 export interface UserVO {
   id: number
-  username: string
+  email: string
   createdAt: string
 }
 

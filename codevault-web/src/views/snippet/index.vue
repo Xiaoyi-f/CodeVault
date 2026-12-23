@@ -282,6 +282,15 @@ onMounted(async () => {
   grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
   gap: 20px;
   min-height: 200px;
+
+  // 空库提示横跨整行，避免它被限制在第一张卡片的宽度
+  .el-empty {
+    grid-column: 1 / -1;
+    --el-empty-fill-color-1: #e6f9ee;
+    --el-empty-fill-color-4: #cceede;
+    --el-empty-fill-color-7: #b2e6d4;
+    --el-empty-fill-color-9: #85cebb;
+  }
 }
 
 .snippet-card {
@@ -290,13 +299,15 @@ onMounted(async () => {
   min-width: 0;
   background: var(--cv-panel);
   border: 1px solid var(--cv-border);
-  border-radius: 10px;
+  border-radius: 18px;
+  box-shadow: var(--cv-shadow);
   padding: 20px;
   cursor: pointer;
   transition: box-shadow 0.2s, transform 0.2s;
 
   &:hover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 6px 18px rgba(0, 112, 80, 0.1);
+    border-color: var(--el-color-primary-light-7);
     transform: translateY(-2px);
   }
 
@@ -367,7 +378,7 @@ onMounted(async () => {
   }
 
   .snippet-card {
-    border-radius: 12px;
+    border-radius: 18px;
     padding: 24px;
 
     .card-head .card-title {

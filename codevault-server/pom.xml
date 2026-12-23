@@ -25,6 +25,11 @@
     </properties>
 
     <dependencies>
+        <!-- 注册验证码通过 SMTP 投递，版本由 Spring Boot 父工程管理 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-mail</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>

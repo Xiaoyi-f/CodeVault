@@ -14,10 +14,12 @@ public class WebMvcConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         // 生产环境通过 Nginx 反代同源访问，开发环境允许 localhost
-        String[] devOrigins = {"http://localhost:5173", "http://127.0.0.1:5173"};
+        String[] devOrigins = {
+                "http://localhost:5173", "http://127.0.0.1:5173",
+                "http://localhost:15173", "http://127.0.0.1:15173"
+        };
         registry.addMapping("/**")
                 .allowedOrigins(devOrigins)
-                .allowedOriginPatterns("*")
                 .allowCredentials(true)
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                 .maxAge(3600);
@@ -30,6 +32,10 @@ public class WebMvcConfig implements WebMvcConfigurer {
                 .excludePathPatterns(
                         "/auth/login",
                         "/auth/register",
+                        "/auth/captcha",
+                        "/auth/email-code",
+                        "/auth/password-reset/email-code",
+                        "/auth/password-reset",
                         "/doc.html",
                         "/webjars/**",
                         "/v3/api-docs/**",

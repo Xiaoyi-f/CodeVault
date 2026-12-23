@@ -541,7 +541,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--cv-border);
   border-radius: 12px;
   padding: 24px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--cv-shadow);
 
   .setup-head {
     display: flex;
@@ -767,7 +767,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--cv-border);
   border-radius: 12px;
   padding: 24px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--cv-shadow);
 
   .review-guide {
     display: flex;
@@ -857,7 +857,7 @@ onBeforeUnmount(() => {
     min-height: 0;
     margin: 16px 0;
     padding: 14px;
-    background: #fbfcfd;
+    background: #f9fdfb;
     border-radius: 8px;
     overflow: auto;
 
@@ -868,7 +868,7 @@ onBeforeUnmount(() => {
         width: 40px;
         text-align: right;
         padding-right: 12px;
-        color: #b0b3b8;
+        color: #72897f;
         font-size: 13px;
         user-select: none;
         flex-shrink: 0;

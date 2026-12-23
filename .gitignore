@@ -1,0 +1,8 @@
+# Docker Desktop 本地配置和构建产物
+/.env
+/codevault-server/target/
+/codevault-server/logs/
+/logs/
+/codevault-web/node_modules/
+/codevault-web/dist/
+/codevault-web/.env*.local

@@ -2,7 +2,7 @@
   <el-container class="app-layout">
     <el-aside :width="appStore.sidebarCollapsed ? '64px' : '220px'" class="app-aside">
       <div class="logo">
-        <span class="logo-mark">CV</span>
+        <img src="/favicon.svg" class="logo-mark" alt="CodeVault" />
         <span v-if="!appStore.sidebarCollapsed" class="logo-text">CodeVault 码仓</span>
       </div>
       <el-menu
@@ -107,7 +107,7 @@
 
         <div class="user-box">
           <el-icon class="user-icon"><User /></el-icon>
-          <span class="user-name">{{ userStore.userInfo?.username || "用户" }}</span>
+          <span class="user-name" :title="userStore.userInfo?.email">{{ userStore.userInfo?.email ?? "用户" }}</span>
           <el-button link class="logout-btn" @click="handleLogout">退出</el-button>
         </div>
       </el-header>
@@ -345,16 +345,8 @@ onUnmounted(() => {
   border-bottom: 1px solid var(--cv-border);
 
   .logo-mark {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     width: 32px;
     height: 32px;
-    border-radius: 8px;
-    background: var(--cv-primary);
-    color: #fff;
-    font-weight: 700;
-    font-size: 13px;
     flex-shrink: 0;
   }
 
@@ -367,6 +359,22 @@ onUnmounted(() => {
 
 .app-menu {
   border-right: none;
+  padding-top: 14px;
+
+  :deep(.el-menu-item) {
+    height: 46px;
+    margin: 4px 8px;
+    border-radius: 12px;
+  }
+
+  :deep(.el-menu-item.is-active) {
+    background: var(--cv-mint);
+    font-weight: 600;
+  }
+
+  &.el-menu--collapse :deep(.el-menu-item) {
+    margin-inline: 0;
+  }
 }
 
 .app-header {
@@ -422,6 +430,10 @@ onUnmounted(() => {
     }
 
     .user-name {
+      max-width: min(18vw, 240px);
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
       font-size: 14px;
       font-weight: 500;
     }
@@ -447,7 +459,7 @@ onUnmounted(() => {
   background: var(--cv-panel);
   border: 1px solid var(--cv-border);
   border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--cv-shadow);
   max-height: 420px;
   overflow: auto;
 }

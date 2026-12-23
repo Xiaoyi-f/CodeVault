@@ -6,13 +6,13 @@ USE `codevault`;
 -- 用户表 登录注册鉴权用 密码存 BCrypt 哈希
 CREATE TABLE IF NOT EXISTS `cv_user` (
     `id`         BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-    `username`   VARCHAR(50)     NOT NULL COMMENT '登录名 唯一',
+    `email`      VARCHAR(254) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL COMMENT '已验证的登录邮箱',
     `password`   VARCHAR(100)    NOT NULL COMMENT 'BCrypt 哈希',
     `deleted`    TINYINT(1)      NOT NULL DEFAULT 0 COMMENT '0 正常 1 逻辑删除',
     `created_at` DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
     `updated_at` DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (`id`),
-    UNIQUE KEY `uk_username` (`username`)
+    UNIQUE KEY `uk_email` (`email`)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户表';
 
 -- 片段主表 一条记录就是一段可复用的代码

@@ -262,7 +262,8 @@ onMounted(load)
   height: 100%;
   background: var(--cv-panel);
   border: 1px solid var(--cv-border);
-  border-radius: 12px;
+  border-radius: 18px;
+  box-shadow: var(--cv-shadow);
   overflow: hidden;
 }
 
@@ -319,7 +320,7 @@ onMounted(load)
 .code-panel {
   flex: 1;
   overflow: auto;
-  background: #fbfcfd;
+  background: #f9fdfb;
 }
 
 .code-row {
@@ -328,18 +329,18 @@ onMounted(load)
   cursor: pointer;
 
   &:hover {
-    background: #f0f4f8;
+    background: var(--cv-bg);
   }
 
   &.selected {
-    background: #e8f3ff;
+    background: var(--cv-mint);
   }
 
   .row-no {
     width: 52px;
     text-align: right;
     padding-right: 14px;
-    color: #b0b3b8;
+    color: #72897f;
     font-size: 13px;
     user-select: none;
     flex-shrink: 0;
